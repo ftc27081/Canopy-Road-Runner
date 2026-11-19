@@ -12,7 +12,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 @Config
-@TeleOp(name="Bot 1 code")
+
 public class Bot1code extends LinearOpMode {
 
     private DcMotorEx flMotor, frMotor, blMotor, brMotor, outakeMotor, intakeMotor;

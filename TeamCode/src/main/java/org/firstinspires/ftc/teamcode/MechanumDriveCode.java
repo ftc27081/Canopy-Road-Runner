@@ -53,6 +53,7 @@ public class MechanumDriveCode extends LinearOpMode {
             intake();
             gateControl();
             powerControl();
+            nectarOutake();
 
             if (runMotor == 1) {
                 updateWheelPID(outakeMotor, targetValue, p, i, d, f);
@@ -156,6 +157,12 @@ public class MechanumDriveCode extends LinearOpMode {
         }
     }
 
+    public void nectarOutake(){
+        if (gamepad2.b) {
+            gateServo.setPosition(0.75);
+            outakeMotor.setPower(1);
+        }
+    }
     private void resetPIDState() {
         integralSum = 0;
         lastError = 0;

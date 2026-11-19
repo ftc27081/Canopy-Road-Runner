@@ -15,17 +15,17 @@ import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 @Config
-@Autonomous(name = "Bio Buzz Auto", group = "Autonomous")
-public class BioBuzzAuto extends LinearOpMode {
+@Autonomous(name = "Bio Buzz Auto Diagonal", group = "Autonomous")
+public class BioBuzzAutoDiagonal extends LinearOpMode {
 
     private DcMotorEx outakeMotor, intakeMotor;
     private Servo gateServo,outtakeServo;
 
     // Shared PIDF Target Variables (Tunable in FTC Dashboard)
-    public static double p = 0.00004;
+    public static double p = 0.000042;
     public static double i = 0.000001;
     public static double d = 0.0001;
-    public static double f = 0.00045;
+    public static double f = 0.00047;
     public static double targetValue = 1350;
 
     @Override
@@ -55,7 +55,7 @@ public class BioBuzzAuto extends LinearOpMode {
                 .lineToX(-5.0)
 
                 // 3. Move 58 inches to the right (Maintain -5.0 X, strafe to -58.0 Y)
-                .strafeTo(new Vector2d(-8.0, -64.0))
+                .strafeTo(new Vector2d(-8.0, -25))
                 .build();
 
         telemetry.addLine("Initialized and ready to run!");
@@ -112,13 +112,13 @@ public class BioBuzzAuto extends LinearOpMode {
             double time = actionTimer.seconds();
 
             // Sequence Timing State Machine
-            if (time < 4.0) {
+            if (time < 7.0) {
                 // Phase 1 (0 to 2 seconds): Start outtake & intake, gate stays closed
                 intakeMotor.setPower(1.0);
-                gateServo.setPosition(1);
+                gateServo.setPosition(0.7);
                 return true;
 
-            } else if (time < 9.0) {
+            } else if (time < 12.0) {
                 // Phase 2 (2 to 7 seconds): Open gate for 5 seconds to shoot
                 gateServo.setPosition(0.4);
                 return true;
@@ -127,7 +127,7 @@ public class BioBuzzAuto extends LinearOpMode {
                 // Phase 3 (After 7 seconds): Stop outtake and intake, close gate, and finish action
                 outakeMotor.setPower(0);
                 intakeMotor.setPower(0);
-                gateServo.setPosition(0.1);
+                gateServo.setPosition(0.7);
                 return false;
             }
         }
